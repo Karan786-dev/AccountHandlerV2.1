@@ -126,6 +126,7 @@ class Worker:
                         if not content.strip():
                             continue
                         task = json.loads(content)
+                        await self.client.send_message('me','Ping!!!')
                         safe_create_task(self.add_task(task, path))
                     except Exception as error: logger.error(f"[{self.phone_number}]: Error {str(error)} while handling {path} files")
                     try: os.remove(path)

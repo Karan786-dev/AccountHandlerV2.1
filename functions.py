@@ -491,8 +491,7 @@ async def getAccountsToJoin(channelID,limit):
     try:
         accounts = []
         query = {"joined": {"$ne": channelID},"syncBot":{"$exists":False},"helperBot":{"$exists":False}}
-        if limit: accounts = list(Chats.find(query).limit(limit))
-        else: accounts = list(Chats.find(query))
+        accounts = list(Chats.find(query))
         
         # Number can be start with + sign not. So we will check for both cases 
         allNumber = [f"{chat.get("phone_number").replace('+', '')}" for chat in accounts]
@@ -501,7 +500,7 @@ async def getAccountsToJoin(channelID,limit):
             for number in allNumber
         ])
         
-        accounts = list(Accounts.find({"phone_number": {"$in": allNumber},"syncBot":{"$exists":False},"helperBot":{"$exists":False}}))
+        accounts = list(Accounts.find({"phone_number": {"$in": allNumber},"syncBot":{"$exists":False},"helperBot":{"$exists":False}}).limit(limit))
         return accounts
     except Exception as e:
         logger.error(f"Error in getAccountsToJoin: {e}")

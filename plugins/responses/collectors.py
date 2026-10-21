@@ -250,6 +250,7 @@ async def doTaskAfterAskingSpeed(task,responseData,seconds,update: CallbackQuery
         count = responseData.get("membersCount")
         userBots = []
         limit = int(random.choice(count if isinstance(count,list) else [count]))
+        print("Limit",limit)
         for channelID in responseData.get("chatIDs"):
             if not is_number(channelID):
                 syncBot = await UserbotManager.getSyncBotClient()
