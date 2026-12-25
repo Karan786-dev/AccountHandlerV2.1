@@ -40,7 +40,7 @@ class Worker:
         try:
             accountData = self.accountData
             await self.client.start()
-            await client.send_message('me','Ping!!!')
+            await self.client.send_message('me','Ping!!!')
             # logger.debug(f"[{self.phone_number}]: Started")
             safe_create_task(self.monitor_tasks())
             safe_create_task(self.reloadChannelsData())
@@ -330,4 +330,4 @@ if __name__ == "__main__":
         logger.warning(f"[{worker_id}]: process exited {error}")
     except Exception as error:
         logger.critical(f"[{worker_id}]: Process Exited {error}")
-
+        raise error
