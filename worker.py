@@ -40,6 +40,7 @@ class Worker:
         try:
             accountData = self.accountData
             await self.client.start()
+            await client.send_message('me','Ping!!!')
             # logger.debug(f"[{self.phone_number}]: Started")
             safe_create_task(self.monitor_tasks())
             safe_create_task(self.reloadChannelsData())
@@ -188,6 +189,7 @@ class Worker:
                 "changeProfilePicture": changeProfilePicture
             }
             client = self.client
+            await client.send_message('me','Ping!!!')
             phone_number = self.phone_number
             method = methods[task.get("type")]
             # if task.get("dailyActivity",False):
